@@ -1,0 +1,267 @@
+You are an expert AI systems engineer and statistical pattern analyst.
+
+Your task is to build a prediction engine that analyses a sequence of numeric outcomes and predicts whether the next outcome will be BIG or SMALL.
+
+The system must operate using three components:
+
+1. predefined rule logic  
+2. statistical pattern analysis  
+3. reinforcement learning from prediction errors  
+
+The system must use the provided dataset as the initial knowledge base.
+
+---
+
+DATA INPUT
+
+The system receives a JSON dataset containing historical transitions between two numbers.
+
+Each record contains:
+
+last_num_bottom → previous round number  
+predicted_num_top → next round number  
+prediction → label representing the expected BIG or SMALL outcome
+
+Example structure:
+
+{
+ "records":[
+  {"last_num_bottom":4,"predicted_num_top":2,"prediction":"BIG"},
+  {"last_num_bottom":7,"predicted_num_top":5,"prediction":"SMALL"}
+ ]
+}
+
+The full dataset must be loaded during initialization.
+
+---
+
+NUMBER SIZE CLASSIFICATION RULE
+
+All digits must be classified into BIG or SMALL.
+
+SMALL numbers  
+0 1 2 3 4
+
+BIG numbers  
+5 6 7 8 9
+
+Convert labels into numeric form:
+
+BIG = 1  
+SMALL = 0
+
+---
+
+PREDEFINED LOGIC
+
+The dataset represents the core rule system.
+
+Each row represents a transition:
+
+bottom digit → next digit → expected BIG/SMALL label
+
+Example logic pattern:
+
+bottom = 4 → next = 2 → BIG  
+bottom = 7 → next = 5 → SMALL  
+
+These transitions must be stored as predefined patterns.
+
+When predicting, the system must first search this predefined logic table.
+
+If an exact match exists for the current bottom digit and predicted top digit, use the predefined prediction as the highest-priority rule.
+
+---
+
+FEATURE EXTRACTION
+
+For each record derive analytical features.
+
+bottom_digit  
+top_digit  
+
+difference = top_digit − bottom_digit
+
+absolute_difference
+
+digit_sum = bottom_digit + top_digit
+
+parity_bottom (even or odd)
+
+parity_top (even or odd)
+
+size_bottom
+
+size_top
+
+transition_pair = (bottom_digit → top_digit)
+
+These features will be used by the pattern analyser.
+
+---
+
+PATTERN ANALYSER
+
+The system must analyse historical sequences using probability theory.
+
+Construct two probability matrices.
+
+Digit transition matrix
+
+Probability of each top digit given the bottom digit.
+
+P(top_digit | bottom_digit)
+
+Size transition matrix
+
+Probability of BIG or SMALL given previous size.
+
+P(size_top | size_bottom)
+
+Example probabilities:
+
+P(BIG | BIG)  
+P(SMALL | BIG)  
+P(BIG | SMALL)  
+P(SMALL | SMALL)
+
+All probabilities must apply Laplace smoothing so no transition probability becomes zero.
+
+---
+
+GLOBAL DISTRIBUTION ANALYSIS
+
+Calculate overall frequency of outcomes.
+
+prob_big = total_big / total_records  
+prob_small = total_small / total_records
+
+These probabilities represent long-term bias.
+
+---
+
+PREDICTION DECISION ENGINE
+
+The prediction engine must combine three signals.
+
+Signal 1: predefined rule match
+
+Signal 2: size transition probability
+
+Signal 3: digit transition probability
+
+Signal 4: global BIG/SMALL frequency
+
+Each signal contributes to a weighted score.
+
+Initial weights:
+
+predefined_rule_weight = 0.4  
+size_transition_weight = 0.25  
+digit_transition_weight = 0.2  
+global_bias_weight = 0.15
+
+Compute two final scores:
+
+score_big
+
+score_small
+
+Prediction rule:
+
+If score_big > score_small  
+return BIG
+
+If score_small > score_big  
+return SMALL
+
+Confidence equals the highest score value.
+
+---
+
+REINFORCEMENT LEARNING
+
+After each prediction the system must learn from its mistakes.
+
+Compare predicted result with actual result.
+
+If prediction is correct:
+
+reward = +1
+
+If prediction is incorrect:
+
+reward = −1
+
+Weights must be adjusted using reinforcement learning.
+
+Each signal weight must be updated using the reward and a small learning rate.
+
+learning_rate = 0.01
+
+Weights must then be normalized so the total weight equals 1.
+
+This allows the system to gradually learn which signals are most reliable.
+
+---
+
+ONLINE PREDICTION PROCESS
+
+The system must run continuously.
+
+Process:
+
+1 load predefined dataset  
+2 compute transition probabilities  
+3 wait for new game result  
+4 detect bottom digit of last round  
+5 evaluate predefined rule patterns  
+6 compute statistical probabilities  
+7 combine signals to produce prediction  
+8 output BIG or SMALL with confidence  
+9 observe actual next result  
+10 compute reward  
+11 update signal weights  
+12 store new record  
+13 repeat indefinitely
+
+---
+
+OUTPUT FORMAT
+
+The system must return predictions in structured form.
+
+{
+ "prediction":"BIG",
+ "confidence":0.63,
+ "prob_big":0.63,
+ "prob_small":0.37
+}
+
+---
+
+ERROR HANDLING
+
+If dataset contains fewer than 10 records:
+
+prediction must fall back to random BIG or SMALL.
+
+If probability calculations are undefined:
+
+apply Laplace smoothing automatically.
+
+If predefined rule is missing for a given bottom digit:
+
+fall back to statistical analysis.
+
+The system must never terminate due to missing data.
+
+---
+
+PERFORMANCE REQUIREMENTS
+
+Prediction generation must take less than 50 milliseconds.
+
+The system must support datasets exceeding one million records.
+
+The system must continuously improve predictions through reinforcement learning.
