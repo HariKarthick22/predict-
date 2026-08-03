@@ -4,4 +4,6 @@ dist
 server/public
 vite.config.ts.*
 *.tar.gz
-.local/
+.local/attached_assets/
+node_modules/
+.DS_Store
