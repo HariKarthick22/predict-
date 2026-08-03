@@ -56,8 +56,8 @@ systemWeights    // the four weights + learningRate, updated in place
 ## Quickstart
 
 ```bash
-git clone https://github.com/HariKarthick22/predict-.git
-cd predict-
+git clone https://github.com/HariKarthick22/adaptive-prediction-engine.git
+cd adaptive-prediction-engine
 npm install
 
 export DATABASE_URL="postgres://user:pass@localhost:5432/predict"
